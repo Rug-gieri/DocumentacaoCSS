@@ -1,0 +1,2132 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentação CSS · guia completo</title>
+    <!-- Estilos puramente CSS, sem frameworks -->
+    <style>
+        /* ---------- RESET E VARIÁVEIS GLOBAIS ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --sidebar-bg: #1e293b;
+            --sidebar-text: #e2e8f0;
+            --sidebar-hover: #334155;
+            --primary: #3b82f6;
+            --primary-light: #dbeafe;
+            --text: #0f172a;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+            --radius: 10px;
+            --sidebar-width: 300px;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            display: flex;
+            min-height: 100vh;
+            flex-wrap: wrap;
+        }
+
+        /* ---------- SIDEBAR ---------- */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--sidebar-bg);
+            color: var(--sidebar-text);
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            flex-shrink: 0;
+            border-right: 1px solid #0f172a;
+        }
+
+        .sidebar h1 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: white;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #334155;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .sidebar h1 span {
+            background: var(--primary);
+            color: white;
+            font-size: 0.8rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-weight: 400;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .nav-menu li a {
+            display: block;
+            padding: 0.55rem 1rem;
+            color: var(--sidebar-text);
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: background 0.2s, color 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-menu li a:hover {
+            background: var(--sidebar-hover);
+            color: white;
+        }
+
+        .nav-menu li a.active {
+            background: var(--primary);
+            color: white;
+            border-left-color: white;
+            font-weight: 600;
+        }
+
+        .nav-menu li a::before {
+            content: "▹";
+            margin-right: 0.5rem;
+            font-size: 0.7rem;
+            opacity: 0.7;
+        }
+
+        /* ---------- CONTEÚDO PRINCIPAL ---------- */
+        .main-content {
+            flex: 1;
+            padding: 2.5rem 2rem;
+            max-width: 1080px;
+            margin: 0 auto;
+            min-width: 0;
+        }
+
+        .doc-header {
+            margin-bottom: 3rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 1rem;
+        }
+
+        .doc-header h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #0f172a;
+        }
+
+        .doc-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-top: 0.4rem;
+        }
+
+        /* ---------- SEÇÕES ---------- */
+        .section {
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 1.8rem 2rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid var(--border);
+            scroll-margin-top: 1.5rem;
+        }
+
+        .section h2 {
+            font-size: 1.75rem;
+            font-weight: 650;
+            letter-spacing: -0.01em;
+            margin-bottom: 1rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 2px solid var(--primary-light);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .section h2 .section-badge {
+            background: var(--primary);
+            color: white;
+            font-size: 0.85rem;
+            padding: 0.15rem 0.7rem;
+            border-radius: 30px;
+            font-weight: 500;
+            letter-spacing: 0;
+            flex-shrink: 0;
+        }
+
+        .section h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 1.5rem 0 0.6rem;
+            color: #1e293b;
+        }
+
+        .section h3:first-of-type {
+            margin-top: 0.5rem;
+        }
+
+        .section h4 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin: 1.2rem 0 0.4rem;
+            color: #334155;
+        }
+
+        /* TOC interno */
+        .toc {
+            background: #f1f5f9;
+            border-radius: 8px;
+            padding: 0.8rem 1.2rem;
+            margin: 1rem 0 1.5rem 0;
+            border-left: 4px solid var(--primary);
+            font-size: 0.92rem;
+        }
+
+        .toc strong {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: var(--text-muted);
+        }
+
+        .toc ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 1.5rem;
+        }
+
+        .toc li a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dashed transparent;
+            transition: border 0.2s;
+        }
+
+        .toc li a:hover {
+            border-bottom-color: var(--primary);
+        }
+
+        /* texto geral */
+        .section p {
+            margin-bottom: 1rem;
+            color: #1e293b;
+        }
+
+        .section ul, .section ol {
+            margin: 0.8rem 0 1.2rem 1.5rem;
+            color: #1e293b;
+        }
+
+        .section li {
+            margin-bottom: 0.4rem;
+        }
+
+        code {
+            background: #f1f5f9;
+            padding: 0.15rem 0.4rem;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.88em;
+            color: #b91c1c;
+            border: 1px solid var(--border);
+        }
+
+        pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 1rem 1.2rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.88rem;
+            margin: 1.2rem 0;
+            border: 1px solid #1e293b;
+            box-shadow: var(--shadow);
+            line-height: 1.5;
+        }
+
+        pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+            border: none;
+            font-size: inherit;
+        }
+
+        .note {
+            background: #eff6ff;
+            border-left: 4px solid var(--primary);
+            padding: 0.8rem 1.2rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.2rem 0;
+            font-size: 0.94rem;
+            color: #1e40af;
+        }
+
+        .warning {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 0.8rem 1.2rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.2rem 0;
+            font-size: 0.94rem;
+            color: #92400e;
+        }
+
+        .grid-demo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin: 1rem 0;
+        }
+
+        .grid-demo > div {
+            background: var(--primary-light);
+            padding: 0.8rem;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 500;
+            color: #1e40af;
+            border: 1px dashed var(--primary);
+        }
+
+        /* tabelas */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+            background: var(--surface);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        th, td {
+            padding: 0.6rem 0.9rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        th {
+            background: #f1f5f9;
+            font-weight: 600;
+            color: #0f172a;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* responsividade demo */
+        .responsive-demo {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            background: #f1f5f9;
+            padding: 1.2rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .responsive-demo > div {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            border-radius: 6px;
+            flex: 1 1 120px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* rodapé */
+        .footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+            margin-top: 1rem;
+        }
+
+        /* responsivo */
+        @media (max-width: 900px) {
+            body {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 1.2rem;
+                border-right: none;
+                border-bottom: 1px solid #0f172a;
+            }
+            .sidebar h1 {
+                padding-bottom: 1rem;
+                margin-bottom: 1rem;
+                font-size: 1.3rem;
+            }
+            .nav-menu {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 0.4rem;
+            }
+            .nav-menu li a {
+                padding: 0.45rem 0.7rem;
+                font-size: 0.8rem;
+            }
+            .nav-menu li a::before {
+                display: none;
+            }
+            .main-content {
+                padding: 1.5rem 1rem;
+            }
+            .section {
+                padding: 1.3rem;
+            }
+            .section h2 {
+                font-size: 1.45rem;
+            }
+            .doc-header h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .toc ul {
+                flex-direction: column;
+                gap: 0.3rem;
+            }
+            .grid-demo {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .section:target {
+            border-left: 5px solid var(--primary);
+            background: #fefefe;
+        }
+
+        /* ---------- DEMOS EXTRAS ---------- */
+
+        /* pseudo */
+        .pseudo-demo {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        .pseudo-demo p:first-child::first-letter {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            float: left;
+            margin-right: 4px;
+            line-height: 1;
+        }
+        .pseudo-demo p::before {
+            content: "📌 ";
+            color: var(--primary);
+            font-weight: bold;
+        }
+        .pseudo-demo p:last-child::after {
+            content: " ✔";
+            color: #16a34a;
+            font-weight: bold;
+        }
+        .pseudo-demo a:hover {
+            color: #dc2626;
+            text-decoration: underline wavy;
+        }
+        .pseudo-demo input:focus {
+            outline: 2px solid var(--primary);
+            border-radius: 4px;
+        }
+
+        /* comparação */
+        .compare-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .compare-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+        .compare-card h4 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        .compare-card p {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        @media (max-width: 600px) {
+            .compare-grid { grid-template-columns: 1fr; }
+        }
+
+        /* transições */
+        .transition-demo {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.2rem;
+            margin: 1rem 0;
+            border: 1px solid var(--border);
+        }
+        .transition-box {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+        .transition-box:hover {
+            transform: scale(1.2) rotate(5deg);
+            background: #2563eb;
+            border-radius: 30px;
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+        }
+        @keyframes pulse {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .animated-box {
+            width: 80px;
+            height: 80px;
+            background: #8b5cf6;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-weight: 600;
+            animation: pulse 2s infinite ease-in-out;
+            box-shadow: var(--shadow);
+        }
+
+        /* boas práticas */
+        .best-practice-list {
+            background: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 0.8rem 1.2rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1rem 0;
+        }
+
+        /* bootstrap */
+        .bootstrap-example {
+            background: #f1f5f9;
+            border-radius: 8px;
+            padding: 1.2rem;
+            margin: 1rem 0;
+            border: 1px solid var(--border);
+        }
+        .bootstrap-example .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: -0.5rem;
+        }
+        .bootstrap-example .col {
+            flex: 1 1 0;
+            padding: 0.5rem;
+        }
+        .bootstrap-example .col > div {
+            background: var(--primary);
+            color: white;
+            padding: 0.8rem;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* especificidade */
+        .spec-demo {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        .spec-demo p {
+            color: #64748b;
+            padding: 0.3rem 0.5rem;
+            border-radius: 4px;
+            background: #f1f5f9;
+            margin-bottom: 0.3rem;
+            font-size: 0.9rem;
+        }
+        .spec-demo .destaque {
+            color: white;
+            background: var(--primary);
+        }
+
+        /* variáveis */
+        .vars-demo {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+        }
+
+        /* flexbox demo */
+        .flex-demo {
+            display: flex;
+            gap: 0.5rem;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+        .flex-demo > div {
+            background: var(--primary);
+            color: white;
+            padding: 0.8rem 1rem;
+            border-radius: 6px;
+            font-weight: 500;
+            text-align: center;
+        }
+        .flex-demo-col {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        .flex-demo-col > div {
+            background: #8b5cf6;
+            color: white;
+            padding: 0.8rem 1rem;
+            border-radius: 6px;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        /* calc/clamp demo */
+        .calc-demo {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        .calc-demo .fluid-text {
+            font-size: clamp(1rem, 4vw, 2rem);
+            background: var(--primary-light);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            color: #1e40af;
+            font-weight: 600;
+        }
+
+        /* forms demo */
+        .form-demo {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.2rem;
+            margin: 1rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            max-width: 400px;
+        }
+        .form-demo label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #334155;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+        .form-demo input[type="text"],
+        .form-demo input[type="email"],
+        .form-demo select {
+            padding: 0.5rem 0.7rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            background: white;
+            transition: border 0.2s;
+        }
+        .form-demo input:focus,
+        .form-demo select:focus {
+            outline: 2px solid var(--primary);
+            border-color: transparent;
+        }
+        .form-demo input[type="checkbox"] {
+            accent-color: var(--primary);
+            width: 1rem;
+            height: 1rem;
+            margin-right: 0.4rem;
+        }
+        .form-demo .checkbox-label {
+            flex-direction: row;
+            align-items: center;
+        }
+
+        /* a11y demo */
+        .a11y-demo {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.2rem;
+            margin: 1rem 0;
+        }
+        .a11y-demo button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: box-shadow 0.2s;
+        }
+        .a11y-demo button:focus-visible {
+            outline: 3px solid #f59e0b;
+            outline-offset: 2px;
+        }
+
+        /* modern css demo */
+        .modern-demo {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.2rem;
+            margin: 1rem 0;
+        }
+        .modern-demo .aspect-box {
+            aspect-ratio: 16 / 9;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            max-width: 300px;
+        }
+        .modern-demo .layer-demo {
+            background: var(--primary-light);
+            padding: 0.8rem;
+            border-radius: 6px;
+            border: 1px solid var(--primary);
+            color: #1e40af;
+            font-size: 0.9rem;
+        }
+
+        /* imagens demo */
+        .img-demo {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        .img-demo .img-box {
+            width: 120px;
+            height: 120px;
+            border-radius: 8px;
+            background: linear-gradient(45deg, #3b82f6, #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 600;
+            overflow: hidden;
+        }
+        .img-demo .img-box.cover {
+            object-fit: cover;
+        }
+        .img-demo .img-box.contain {
+            object-fit: contain;
+            background: #e2e8f0;
+        }
+
+        /* reset demo */
+        .reset-demo {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        /* performance demo */
+        .perf-demo {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        .perf-demo .perf-box {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 8px;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            cursor: pointer;
+        }
+        .perf-demo .perf-box:hover {
+            transform: translateX(20px) scale(1.1);
+            opacity: 0.8;
+        }
+
+        /* tags de status */
+        .badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.15rem 0.5rem;
+            border-radius: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            vertical-align: middle;
+            margin-left: 0.4rem;
+        }
+        .badge.novo {
+            background: #dcfce7;
+            color: #166534;
+        }
+        .badge.essencial {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        .badge.avancado {
+            background: #fef3c7;
+            color: #92400e;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h1>CSS Guia <span>completo</span></h1>
+        <ul class="nav-menu">
+            <li><a href="#fundamentos" class="active">Fundamentos</a></li>
+            <li><a href="#estilizacao">Estilização básica</a></li>
+            <li><a href="#unidades">Unidades de medida</a></li>
+            <li><a href="#posicionamento">Posicionamento & exibição</a></li>
+            <li><a href="#flexbox">Flexbox</a></li>
+            <li><a href="#grid">Grid Layouts</a></li>
+            <li><a href="#responsividade">Responsividade</a></li>
+            <li><a href="#pseudo">Pseudo-classes & elementos</a></li>
+            <li><a href="#transicoes">Transições & animações</a></li>
+            <li><a href="#hierarquia">Hierarquia, especificidade & herança</a></li>
+            <li><a href="#compatibilidade">Compatibilidade & prefixos</a></li>
+            <li><a href="#organizacao">Organização de estilos</a></li>
+            <li><a href="#cores-funcoes">Cores modernas & funções</a></li>
+            <li><a href="#seletores-avancados">Seletores avançados</a></li>
+            <li><a href="#formularios">Formulários</a></li>
+            <li><a href="#acessibilidade">Acessibilidade (a11y)</a></li>
+            <li><a href="#css-moderno">CSS moderno</a></li>
+            <li><a href="#imagens-midia">Imagens & mídia</a></li>
+            <li><a href="#reset-normalize">Reset vs. Normalize</a></li>
+            <li><a href="#performance">Performance & otimização</a></li>
+            <li><a href="#ferramentas">Ferramentas & workflow</a></li>
+            <li><a href="#boas-praticas">Boas práticas</a></li>
+            <li><a href="#bootstrap">Bootstrap</a></li>
+        </ul>
+    </aside>
+
+    <!-- CONTEÚDO -->
+    <main class="main-content">
+        <div class="doc-header">
+            <h2>Documentação CSS</h2>
+            <p>Guia completo de conceitos essenciais, boas práticas e recursos modernos para estilizar páginas web.</p>
+        </div>
+
+        <!-- 01 FUNDAMENTOS -->
+        <section id="fundamentos" class="section">
+            <h2>Fundamentos <span class="section-badge">01</span></h2>
+            <div class="toc">
+                <strong>Nesta seção</strong>
+                <ul>
+                    <li><a href="#fundamentos-o-que-e">O que é CSS</a></li>
+                    <li><a href="#fundamentos-sintaxe">Sintaxe</a></li>
+                    <li><a href="#fundamentos-seletores">Seletores</a></li>
+                    <li><a href="#fundamentos-cascata">Cascata e especificidade</a></li>
+                </ul>
+            </div>
+            <p id="fundamentos-o-que-e"><strong>CSS (Cascading Style Sheets)</strong> é a linguagem de estilo usada para descrever a apresentação de documentos HTML. Controla cores, layouts, fontes, espaçamentos e muito mais.</p>
+            <p id="fundamentos-sintaxe">Sintaxe básica: um seletor e um bloco de declarações entre chaves.</p>
+            <pre><code>seletor {
+    propriedade: valor;
+    outra-propriedade: valor;
+}</code></pre>
+            <p id="fundamentos-seletores">Seletores podem ser por tipo (<code>p</code>), classe (<code>.minha-classe</code>), ID (<code>#meu-id</code>), atributos, pseudo-classes e pseudo-elementos.</p>
+            <div class="note">💡 Dica: prefira classes para estilos reutilizáveis e evite IDs para estilização (reserve para âncoras e JavaScript).</div>
+            <p id="fundamentos-cascata"><strong>Cascata e especificidade:</strong> quando há conflito, o navegador decide qual regra aplicar considerando origem, especificidade e ordem. Detalhes na seção <a href="#hierarquia">Hierarquia, especificidade & herança</a>.</p>
+        </section>
+
+        <!-- 02 ESTILIZAÇÃO BÁSICA -->
+        <section id="estilizacao" class="section">
+            <h2>Estilização básica com CSS <span class="section-badge">02</span></h2>
+            <div class="toc">
+                <strong>Nesta seção</strong>
+                <ul>
+                    <li><a href="#estilizacao-cores">Cores e fundos</a></li>
+                    <li><a href="#estilizacao-texto">Texto e fontes</a></li>
+                    <li><a href="#estilizacao-box">Modelo de caixa</a></li>
+                    <li><a href="#estilizacao-bordas">Bordas e sombras</a></li>
+                </ul>
+            </div>
+            <p id="estilizacao-cores">Definimos cores com nomes (<code>red</code>), hexadecimal (<code>#ff0000</code>), RGB/RGBA, HSL/HSLA. Exemplo:</p>
+            <pre><code>body {
+    background-color: #f8fafc;
+    color: #0f172a;
+}</code></pre>
+            <p id="estilizacao-texto">Para textos usamos <code>font-family</code>, <code>font-size</code>, <code>line-height</code>, <code>text-align</code>, <code>font-weight</code> etc.</p>
+            <p id="estilizacao-box"><strong>Modelo de caixa:</strong> todo elemento é uma caixa composta por <code>content</code>, <code>padding</code>, <code>border</code> e <code>margin</code>. Use <code>box-sizing: border-box</code> para facilitar o cálculo de larguras.</p>
+            <pre><code>.caixa {
+    width: 200px;
+    padding: 1rem;
+    border: 2px solid #3b82f6;
+    margin: 1rem;
+    box-sizing: border-box;
+}</code></pre>
+            <p id="estilizacao-bordas">Bordas arredondadas com <code>border-radius</code> e sombras com <code>box-shadow</code> dão acabamento moderno.</p>
+            <div class="grid-demo">
+                <div>Exemplo visual</div>
+                <div>de estilo aplicado</div>
+            </div>
+        </section>
+
+        <!-- 03 UNIDADES -->
+        <section id="unidades" class="section">
+            <h2>Unidades de medida <span class="section-badge">03</span></h2>
+            <div class="toc">
+                <strong>Nesta seção</strong>
+                <ul>
+                    <li><a href="#unidades-absolutas">Absolutas</a></li>
+                    <li><a href="#unidades-relativas">Relativas</a></li>
+                    <li><a href="#unidades-viewport">Viewport (vw/vh)</a></li>
+                    <li><a href="#unidades-recomendacoes">Boas práticas</a></li>
+                </ul>
+            </div>
+            <p id="unidades-absolutas">Unidades absolutas: <code>px</code>, <code>cm</code>, <code>mm</code>, <code>in</code>, <code>pt</code>. Úteis para bordas e sombras, pouco flexíveis para layout.</p>
+            <p id="unidades-relativas">Relativas: <code>em</code> (fonte do pai), <code>rem</code> (fonte raiz), <code>%</code> (porcentagem do pai).</p>
+            <p id="unidades-viewport"><code>vw</code> e <code>vh</code> = 1% da largura/altura da viewport. Úteis para seções que ocupam a tela inteira.</p>
+            <pre><code>.container {
+    width: 80%;
+    max-width: 1200px;
+    font-size: 1.2rem;
+    padding: 2vh 1vw;
+}</code></pre>
+            <div class="note" id="unidades-recomendacoes">🔍 Use <code>rem</code> para tipografia e <code>%</code>/<code>flex</code>/<code>grid</code> para larguras. Evite <code>px</code> fixos em fontes para melhor acessibilidade.</div>
+        </section>
+
+        <!-- 04 POSICIONAMENTO -->
+        <section id="posicionamento" class="section">
+            <h2>Posicionamento e exibição <span class="section-badge">04</span></h2>
+            <div class="toc">
+                <strong>Nesta seção</strong>
+                <ul>
+                    <li><a href="#posicionamento-display">Propriedade display</a></li>
+                    <li><a href="#posicionamento-position">Position</a></li>
+                    <li><a href="#posicionamento-zindex">Z-index</a></li>
+                </ul>
+            </div>
+            <p id="posicionamento-display">A propriedade <code>display</code> define como o elemento se comporta no fluxo: <code>block</code>, <code>inline</code>, <code>inline-block</code>, <code>flex</code>, <code>grid</code>, <code>none</code>.</p>
+            <p id="posicionamento-position">Com <code>position</code> tiramos o elemento do fluxo normal:</p>
+            <ul>
+                <li><code>static</code> – padrão</li>
+                <li><code>relative</code> – desloca em relação à posição original</li>
+                <li><code>absolute</code> – relativo ao ancestral posicionado mais próximo</li>
+                <li><code>fixed</code> – relativo à viewport</li>
+                <li><code>sticky</code> – alterna entre relative e fixed com base no scroll</li>
+            </ul>
+            <pre><code>.exemplo {
+    position: relative;
+    top: 10px;
+    left: 20px;
+}</code></pre>
+            <p id="posicionamento-zindex"><code>z-index</code> controla a ordem de empilhamento de elementos posicionados (não funciona com <code>static</code>).</p>
+        </section>
+
+        <!-- 05 FLEXBOX -->
+        <section id="flexbox" class="section">
+            <h2>Flexbox <span class="section-badge">05</span> <span class="badge essencial">essencial</span></h2>
+            <div class="toc">
+                <strong>Nesta seção</strong>
+                <ul>
+                    <li><a href="#flexbox-conceito">Conceito</a></li>
+                    <li><a href="#flexbox-container">Container flex</a></li>
+                    <li><a href="#flexbox-itens">Itens flex</a></li>
+                    <li><a href="#flexbox-demo">Demonstração</a></li>
+                </ul>
+            </div>
+
+            <h3 id="flexbox-conceito">Conceito</h3>
+            <p>O <strong>Flexbox</strong> é um modelo de layout <strong>unidimensional</strong> — organiza itens em uma linha <em>ou</em> coluna. É a ferramenta principal para alinhar, distribuir e ordenar itens em barras, menus, cards e centralizações. Ativa-se com <code>display: flex</code> no container.</p>
+            <div class="note">💡 Grid vs. Flex: use <strong>Flexbox</strong> para uma dimensão (barra de navegação, alinhamento) e <strong>Grid</strong> para duas dimensões (layout de página completo). Eles se complementam.</div>
+
+            <h3 id="flexbox-container">Propriedades do container</h3>
+            <ul>
+                <li><code>flex-direction</code>: <code>row</code> (padrão), <code>row-reverse</code>, <code>column</code>, <code>column-reverse</code></li>
+                <li><code>justify-content</code>: alinha no eixo principal — <code>flex-start</code>, <code>center</code>, <code>space-between</code>, <code>space-around</code>, <code>space-evenly</code></li>
+                <li><code>align-items</code>: alinha no eixo transversal — <code>stretch</code>, <code>center</code>, <code>flex-start</code>, <code>flex-end</code></li>
+                <li><code>flex-wrap</code>: <code>nowrap</code> (padrão), <code>wrap</code>, <code>wrap-reverse</code></li>
+                <li><code>gap</code>: espaçamento entre itens</li>
+            </ul>
+            <pre><code>.container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}</code></pre>
+
+            <h3 id="flexbox-itens">Propriedades dos itens</h3>
+            <ul>
+                <li><code>flex-grow</code>: quanto o item cresce (fração do espaço livre)</li>
+                <li><code>flex-shrink</code>: quanto o item encolhe</li>
+                <li><code>flex-basis</code>: tamanho base antes de crescer/encolher</li>
+                <li><code>flex</code>: atalho — <code>flex: 1</code> = <code>1 1 0%</code></li>
+                <li><code>align-self</code>: sobrescreve <code>align-items</code> para um item</li>
+                <li><code>order</code>: reordena visualmente (sem alterar o HTML)</li>
+            </ul>
+            <pre><code>.item {
+    flex: 1;          /* cresce igualmente */
+    align-self: center;
+    order: 2;
+}</code></pre>
+
+            <h3 id="flexbox-demo">Demonstração</h3>
+            <p>Linha com <code>justify-content: space-between</code> e <code>align-items: center</code>:</p>
+            <div class="flex-demo" style="justify-content: space-between; align-items: center;">
+                <div>Item 1</div>
+                <div>Item 2</div>
+                <div>Item 3</div>
+            </div>
+            <p>Coluna com <code>flex-direction: column</code> e <code>gap</code>:</p>
+            <div class="flex-demo-col">
+                <div>Item A</div>
+                <div>Item B</div>
+                <div>Item C</div>
+            </div>
+        </section>
+
+        <!-- 06 GRID -->
+        <section id="grid" class="section">
+            <h2>Grid Layouts <span class="section-badge">06</span></h2>
+            <div class="toc">
+                <strong>Nesta seção</strong>
+                <ul>
+                    <li><a href="#grid-container">Container grid</a></li>
+                    <li><a href="#grid-colunas">Colunas e linhas</a></li>
+                    <li><a href="#grid-gap">Gap e alinhamento</a></li>
+                    <li><a href="#grid-exemplo">Exemplo prático</a></li>
+                </ul>
+            </div>
+            <p id="grid-container">O <strong>CSS Grid</strong> é um sistema de layout <strong>bidimensional</strong>. Ativamos com <code>display: grid</code> no elemento pai.</p>
+            <p id="grid-colunas">Definimos colunas com <code>grid-template-columns</code> e linhas com <code>grid-template-rows</code>. A unidade <code>fr</code> representa uma fração do espaço disponível.</p>
+            <pre><code>.grid-container {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 1rem;
+}</code></pre>
+            <p id="grid-gap"><code>gap</code> define o espaçamento entre células. Alinhe itens com <code>justify-items</code>, <code>align-items</code> e o container com <code>justify-content</code>, <code>align-content</code>.</p>
+            <p id="grid-exemplo">Exemplo de grid de 3 colunas:</p>
+            <div style="display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 1rem; background: #f1f5f9; padding: 1rem; border-radius: 8px; border: 1px solid #cbd5e1;">
+                <div style="background: #3b82f6; padding: 0.8rem; border-radius: 6px; color: white; text-align: center;">1fr</div>
+                <div style="background: #2563eb; padding: 0.8rem; border-radius: 6px; color: white; text-align: center;">2fr</div>
+                <div style="background: #3b82f6; padding: 0.8rem; border-radius: 6px; color: white; text-align: center;">1fr</div>
+            </div>
+        </section>
+
+        <!-- 07 RESPONSIVIDADE -->
+        <section id="responsividade" class="section">
+            <h2>Responsividade no CSS <span class="section-badge">07</span></h2>
+            <div class="toc">
+                <strong>Nesta seção</strong>
+                <ul>
+                    <li><a href="#responsividade-media">Media queries</a></li>
+                    <li><a href="#responsividade-mobile">Mobile-first</a></li>
+                    <li><a href="#responsividade-flex">Flexibilidade com flex/grid</a></li>
+                    <li><a href="#responsividade-exemplo">Exemplo prático</a></li>
+                </ul>
+            </div>
+            <p id="responsividade-media">Media queries aplicam estilos condicionalmente com base em características do dispositivo.</p>
+            <pre><code>@media (max-width: 768px) {
+    .sidebar { width: 100%; }
+}</code></pre>
+            <p id="responsividade-mobile">A abordagem <strong>mobile-first</strong> começa com estilos para telas pequenas e adiciona media queries com <code>min-width</code> para telas maiores.</p>
+            <p id="responsividade-flex">Unidades relativas, <code>flex-wrap</code>, <code>grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))</code> criam layouts fluidos.</p>
+            <p id="responsividade-exemplo">Demonstração:</p>
+            <div class="responsive-demo">
+                <div>Item 1</div>
+                <div>Item 2</div>
+                <div>Item 3</div>
+                <div>Item 4</div>
+            </div>
+            <pre><code>@media (max-width: 600px) {
+    .responsive-demo { flex-direction: column; }
+}</code></pre>
+        </section>
+
+        <!-- 08 PSEUDO -->
+        <section id="pseudo" class="section">
+            <h2>Pseudo-classes & pseudo-elementos <span class="section-badge">08</span></h2>
+            <div class="toc">
+                <strong>Nesta seção</strong>
+                <ul>
+                    <li><a href="#pseudo-classes">Pseudo-classes</a></li>
+                    <li><a href="#pseudo-elementos">Pseudo-elementos</a></li>
+                    <li><a href="#pseudo-diferenca">Diferença</a></li>
+                    <li><a href="#pseudo-demo">Demonstração</a></li>
+                </ul>
+            </div>
+
+            <h3 id="pseudo-classes">Pseudo-classes</h3>
+            <p>Selecionam um elemento <strong>inteiro</strong> com base em seu <strong>estado ou posição</strong>: <code>:hover</code>, <code>:focus</code>, <code>:active</code>, <code>:visited</code>, <code>:first-child</code>, <code>:last-child</code>, <code>:nth-child()</code>, <code>:not()</code>. São a forma de o CSS reagir a interações do usuário <strong>sem JavaScript</strong>.</p>
+            <pre><code>button:hover { background-color: #2563eb; }
+tr:nth-child(even) { background: #f1f5f9; }
+input:checked + label { color: green; }</code></pre>
+
+            <h3 id="pseudo-elementos">Pseudo-elementos</h3>
+            <p>Criam ou selecionam <strong>partes virtuais</strong> de um elemento: <code>::before</code>, <code>::after</code>, <code>::first-letter</code>, <code>::first-line</code>, <code>::selection</code>.</p>
+            <pre><code>a.externo::after { content: " ↗"; color: #3b82f6; }
+p::first-letter { font-size: 3rem; float: left; }</code></pre>
+            <div class="warning">⚠️ Conteúdo de <code>::before</code>/<code>::after</code> <strong>não é lido por leitores de tela</strong> de forma confiável. Use apenas para decoração, nunca para informação essencial.</div>
+
+            <h3 id="pseudo-diferenca">Diferença</h3>
+            <div class="compare-grid">
+                <div class="compare-card">
+                    <h4>Pseudo-classe</h4>
+                    <p>Seleciona o <strong>elemento inteiro</strong> em um <strong>estado</strong>.</p>
+                    <p>Sintaxe: <code>:hover</code> (um dois-pontos).</p>
+                    <p>Ex.: <code>button:hover</code> → o botão todo quando o mouse está em cima.</p>
+                </div>
+                <div class="compare-card">
+                    <h4>Pseudo-elemento</h4>
+                    <p>Seleciona uma <strong>parte</strong> do elemento (ou cria uma parte virtual).</p>
+                    <p>Sintaxe: <code>::before</code> (dois dois-pontos).</p>
+                    <p>Ex.: <code>p::first-letter</code> → apenas a primeira letra.</p>
+                </div>
+            </div>
+            <div class="note">💡 Truque: <em>"estou mirando o elemento todo em um estado, ou uma parte dele?"</em> Elemento todo = pseudo-classe; parte = pseudo-elemento.</div>
+
+            <h3 id="pseudo-demo">Demonstração interativa</h3>
+            <div class="pseudo-demo">
+                <p>Este parágrafo tem <code>::first-letter</code> e <code>::before</code> com ícone.</p>
+                <p>Este é o último parágrafo e tem <code>::after</code> com check verde.</p>
+                <p><a href="#" onclick="return false;">Passe o mouse neste link</a> — veja <code>:hover</code> e <code>:active</code>.</p>
+                <label>Input com <code>:focus</code>: <input type="text" placeholder="Clique aqui"></label>
+            </div>
+        </section>
+
+        <!-- 09 TRANSIÇÕES -->
+        <section id="transicoes" class="section">
+            <h2>Transições e animações <span class="section-badge">09</span></h2>
+            <div class="toc">
+                <strong>Nesta seção</strong>
+                <ul>
+                    <li><a href="#transicoes-conceito">Transições</a></li>
+                    <li><a href="#animacoes-conceito">Animações com @keyframes</a></li>
+                    <li><a href="#transicoes-demo">Demonstração</a></li>
+                </ul>
+            </div>
+            <p id="transicoes-conceito"><strong>Transições</strong> suavizam mudanças de propriedades CSS ao longo do tempo.</p>
+            <pre><code>.botao {
+    transition: background-color 0.3s ease, transform 0.2s;
+}
+.botao:hover {
+    background-color: #2563eb;
+    transform: scale(1.05);
+}</code></pre>
+            <p id="animacoes-conceito"><strong>Animações</strong> permitem sequências complexas com <code>@keyframes</code> e a propriedade <code>animation</code>.</p>
+            <pre><code>@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(0.95); opacity: 0.7; }
+    100% { transform: scale(1); opacity: 1; }
+}
+.animado { animation: pulse 2s infinite; }</code></pre>
+            <p id="transicoes-demo">Demonstração:</p>
+            <div class="transition-demo">
+                <div class="transition-box">Hover</div>
+                <div class="animated-box">Pulse</div>
+            </div>
+        </section>
+
+        <!-- 10 HIERARQUIA -->
+        <section id="hierarquia" class="section">
+            <h2>Hierarquia, especificidade & herança <span class="section-badge">10</span></h2>
+            <div class="toc">
+                <strong>Nesta seção</strong>
+                <ul>
+                    <li><a href="#hierarquia-cascata">Cascata</a></li>
+                    <li><a href="#hierarquia-especificidade">Especificidade</a></li>
+                    <li><a href="#hierarquia-important">!important</a></li>
+                    <li><a href="#hierarquia-heranca">Herança</a></li>
+                </ul>
+            </div>
+
+            <h3 id="hierarquia-cascata">Cascata</h3>
+            <p>Quando múltiplas regras se aplicam ao mesmo elemento, o navegador resolve conflitos nesta ordem:</p>
+            <ol>
+                <li><strong>Origem e importância:</strong> usuário com <code>!important</code> &gt; autor com <code>!important</code> &gt; autor normal &gt; usuário normal &gt; padrão do navegador.</li>
+                <li><strong>Especificidade</strong> do seletor.</li>
+                <li><strong>Ordem de declaração:</strong> em empate, a última vence.</li>
+            </ol>
+
+            <h3 id="hierarquia-especificidade">Especificidade</h3>
+            <p>A especificidade é um "peso" calculado pelo tipo de seletor:</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr><th>Tipo de seletor</th><th>Peso</th><th>Exemplo</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Estilo inline</td><td>1.0.0.0</td><td><code>style="..."</code></td></tr>
+                        <tr><td>ID</td><td>0.1.0.0</td><td><code>#meu-id</code></td></tr>
+                        <tr><td>Classe, atributo, pseudo-classe</td><td>0.0.1.0</td><td><code>.classe</code>, <code>[type]</code>, <code>:hover</code></td></tr>
+                        <tr><td>Elemento, pseudo-elemento</td><td>0.0.0.1</td><td><code>p</code>, <code>::before</code></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Exemplo: <code>#header .menu a</code> (0.1.1.1) vence <code>.menu a</code> (0.0.1.1) e <code>a</code> (0.0.0.1).</p>
+            <div class="spec-demo">
+                <p>Parágrafo com cor por seletor de elemento (<code>p</code>, peso 0.0.0.1).</p>
+                <p class="destaque">Este tem <code>.destaque</code> (peso 0.0.1.0), por isso vence o estilo do elemento.</p>
+            </div>
+
+            <h3 id="hierarquia-important">!important</h3>
+            <p>A declaração com <code>!important</code> tem prioridade sobre regras normais, <strong>independentemente da especificidade</strong>:</p>
+            <pre><code>.botao {
+    background: red !important;
+}</code></pre>
+            <div class="warning">⚠️ Evite <code>!important</code> como solução padrão. Ele quebra a cascata, dificulta a manutenção e geralmente indica arquitetura frágil. Use apenas como último recurso.</div>
+
+            <h3 id="hierarquia-heranca">Herança</h3>
+            <p>Algumas propriedades são <strong>herdadas</strong> automaticamente (ex.: <code>color</code>, <code>font-family</code>, <code>font-size</code>). Outras não (ex.: <code>margin</code>, <code>padding</code>, <code>border</code>, <code>background</code>).</p>
+            <pre><code>body {
+    color: #0f172a;   /* herdado por todos */
+    font-family: system-ui;
+}
+.botao { border: inherit; }  /* força herança */
+.texto { color: inherit; }   /* reseta para o herdado */</code></pre>
+        </section>
+
+        <!-- 11 COMPATIBILIDADE -->
+        <section id="compatibilidade" class="section">
+            <h2>Compatibilidade & prefixos <span class="section-badge">11</span></h2>
+            <div class="toc">
+                <strong>Nesta seção</strong>
+                <ul>
+                    <li><a href="#compatibilidade-navegadores">Compatibilidade entre navegadores</a></li>
+                    <li><a href="#compatibilidade-prefixos">Prefixos no CSS</a></li>
+                    <li><a href="#compatibilidade-ferramentas">Ferramentas</a></li>
+                </ul>
+            </div>
+
+            <h3 id="compatibilidade-navegadores">Compatibilidade entre navegadores</h3>
+            <p>Nem toda propriedade funciona igual em todos os navegadores, especialmente versões antigas. Verifique o suporte (ex.: <a href="https://caniuse.com" target="_blank" rel="noopener">caniuse.com</a>). Estratégias:</p>
+            <ul>
+                <li><strong>Progressive enhancement:</strong> básico que funciona em todos + melhorias nos modernos.</li>
+                <li><strong>Graceful degradation:</strong> construa o completo e aceite algo mais simples nos antigos.</li>
+                <li><strong>Fallbacks:</strong> declare versão compatível antes da moderna.</li>
+            </ul>
+            <pre><code>.caixa {
+    background: #3b82f6;                                  /* fallback */
+    background: linear-gradient(135deg, #3b82f6, #2563eb); /* moderno */
+}</code></pre>
+
+            <h3 id="compatibilidade-prefixos">Prefixos no CSS</h3>
+            <p>Propriedades experimentais exigem prefixos de fornecedor:</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr><th>Prefixo</th><th>Navegador</th><th>Exemplo</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>-webkit-</code></td><td>Chrome, Safari, Edge</td><td><code>-webkit-transform</code></td></tr>
+                        <tr><td><code>-moz-</code></td><td>Firefox</td><td><code>-moz-appearance</code></td></tr>
+                        <tr><td><code>-ms-</code></td><td>IE / Edge antigo</td><td><code>-ms-flex</code></td></tr>
+                        <tr><td><code>-o-</code></td><td>Opera antigo</td><td><code>-o-transition</code></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Declare a versão prefixada <strong>antes</strong> da padrão:</p>
+            <pre><code>.caixa {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none; /* padrão, sempre por último */
+}</code></pre>
+            <div class="note">💡 Hoje a maioria dos prefixos é desnecessária para propriedades consolidadas. Use <strong>autoprefixer</strong> (PostCSS) para gerar prefixos automaticamente.</div>
+
+            <h3 id="compatibilidade-ferramentas">Ferramentas úteis</h3>
+            <ul>
+                <li><a href="https://caniuse.com" target="_blank" rel="noopener">Can I use</a> — suporte por recurso.</li>
+                <li><a href="https://autoprefixer.github.io" target="_blank" rel="noopener">Autoprefixer</a> — prefixos automáticos.</li>
+                <li><a href="https://modernizr.com" target="_blank" rel="noopener">Modernizr</a> — detecta recursos.</li>
+                <li><strong>@supports</strong> — teste condicional no próprio CSS.</li>
+            </ul>
+            <pre><code>@supports (display: grid) {
+    .container { display: grid; }
+}
+@supports not (display: grid) {
+    .container { display: flex; } /* fallback */
+}</code></pre>
+        </section>
+
+        <!-- 12 ORGANIZAÇÃO -->
+        <section id="organizacao" class="section">
+            <h2>Organização de estilos <span class="section-badge">12</span></h2>
+            <div class="toc">
+                <strong>Nesta seção</strong>
+                <ul>
+                    <li><a href="#organizacao-variaveis">Variáveis CSS</a></li>
+                    <li><a href="#organizacao-bem">BEM</a></li>
+                    <li><a href="#organizacao-smacss">SMACSS</a></li>
+                    <li><a href="#organizacao-oocss">OOCSS</a></li>
+                </ul>
+            </div>
+
+            <h3 id="organizacao-variaveis">Variáveis CSS (custom properties)</h3>
+            <p>Permitem guardar valores reutilizáveis e alterá-los num único lugar. Funcionam em cascata e podem ser sobrescritas por escopo:</p>
+            <pre><code>:root {
+    --cor-primaria: #3b82f6;
+    --espaco-padrao: 1rem;
+    --fonte-base: system-ui, sans-serif;
+}
+.botao {
+    background: var(--cor-primaria);
+    padding: var(--espaco-padrao);
+    font-family: var(--fonte-base);
+}
+.tema-escuro { --cor-primaria: #60a5fa; }</code></pre>
+            <div class="vars-demo">
+                Este bloco usa <code>--cor-primaria</code> e <code>--espaco-padrao</code> definidos em <code>:root</code>. Vantagens: tema claro/escuro fácil, menos repetição e consistência visual.
+            </div>
+
+            <h3 id="organizacao-bem">BEM (Block Element Modifier)</h3>
+            <p>Convenção de nomenclatura previsível: <code>bloco__elemento--modificador</code>.</p>
+            <ul>
+                <li><strong>Bloco:</strong> componente independente (<code>.card</code>).</li>
+                <li><strong>Elemento:</strong> parte do bloco (<code>.card__titulo</code>).</li>
+                <li><strong>Modificador:</strong> variação de estado/estilo (<code>.card--destaque</code>).</li>
+            </ul>
+            <pre><code>&lt;div class="card card--destaque"&gt;
+    &lt;h2 class="card__titulo"&gt;Título&lt;/h2&gt;
+    &lt;p class="card__texto"&gt;Texto&lt;/p&gt;
+    &lt;button class="card__botao card__botao--grande"&gt;Ação&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+            <div class="note">💡 BEM melhora legibilidade, reduz especificidade e facilita o trabalho em equipe.</div>
+
+            <h3 id="organizacao-smacss">SMACSS</h3>
+            <p>Arquitetura que organiza estilos em categorias:</p>
+            <ul>
+                <li><strong>Base:</strong> reset e estilos padrão de elementos.</li>
+                <li><strong>Layout:</strong> estrutura da página, grids, containers (<code>.l-header</code>, <code>.l-sidebar</code>).</li>
+                <li><strong>Módulo:</strong> componentes reutilizáveis (<code>.card</code>, <code>.botao</code>).</li>
+                <li><strong>Estado:</strong> variações (<code>.is-ativo</code>, <code>.is-escondido</code>).</li>
+                <li><strong>Tema:</strong> aparência opcional (<code>.tema-escuro</code>).</li>
+            </ul>
+            <pre><code>/* Base */
+body { font-family: system-ui; }
+/* Layout */
+.l-sidebar { width: 260px; }
+/* Módulo */
+.card { border-radius: 8px; }
+/* Estado */
+.is-ativo { background: var(--cor-primaria); }
+/* Tema */
+.tema-escuro { --bg: #0f172a; }</code></pre>
+
+            <h3 id="organizacao-oocss">OOCSS (Object-Oriented CSS)</h3>
+            <p>Separa <strong>estrutura</strong> de <strong>aparência</strong> e incentiva a reutilização de "objetos" CSS combináveis:</p>
+            <ul>
+                <li><strong>Separar estrutura e skin:</strong> uma classe define o layout, outra define cores/bordas.</li>
+                <li><strong>Separar container e conteúdo:</strong> o estilo não deve depender de onde o elemento está.</li>
+            </ul>
+            <pre><code>/* Estrutura */
+.media { display: flex; gap: 1rem; }
+/* Aparência */
+.media--destaque { background: #eff6ff; padding: 1rem; border-radius: 8px; }
+/* Combine classes */
+&lt;div class="media media--destaque"&gt; ... &lt;/div&gt;</code></pre>
+
+            <div class="note">💡 Essas metodologias não são excludentes: combine BEM para nomenclatura, SMACSS para organização e variáveis CSS para tema. O importante é a <strong>consistência</strong>.</div>
+        </section>
+
+        <!-- 13 CORES MODERNAS E FUNÇÕES -->
+        <section id="cores-funcoes" class="section">
+            <h2>Cores modernas & funções CSS <span class="section-badge">13</span></h2>
+            <div class="toc">
+                <strong>Nesta seção</strong>
+                <ul>
+                    <li><a href="#cores-modelos">Modelos de cor</a></li>
+                    <li><a href="#cores-modernas">Cores modernas</a></li>
+                    <li><a href="#funcoes-calc">calc()</a></li>
+                    <li><a href="#funcoes-clamp">clamp(), min(), max()</a></li>
+                </ul>
+            </div>
+
+            <h3 id="cores-modelos">Modelos de cor</h3>
+            <p>CSS oferece vários modelos:</p>
+            <ul>
+                <li><strong>Nomeadas:</strong> <code>red</code>, <code>rebeccapurple</code></li>
+                <li><strong>Hexadecimal:</strong> <code>#ff0000</code>, <code>#f00</code>, <code>#ff000080</code> (com alfa)</li>
+                <li><strong>RGB/RGBA:</strong> <code>rgb(255 0 0)</code>, <code>rgba(255, 0, 0, 0.5)</code></li>
+                <li><strong>HSL/HSLA:</strong> <code>hsl(0 100% 50%)</code> — matiz, saturação, luminosidade</li>
+            </ul>
+
+            <h3 id="cores-modernas">Cores modernas</h3>
+            <p>Modelos recentes com melhor percepção visual e gamut ampliado:</p>
+            <ul>
+                <li><code>oklch()</code> — luminosidade, croma e matiz; recomendado para design systems.</li>
+                <li><code>lab()</code>, <code>lch()</code> — espaço de cor perceptual.</li>
+                <li><code>color-mix()</code> — mistura duas cores.</li>
+            </ul>
+            <pre><code>.destaque {
+    background: oklch(70% 0.15 250);
+    color: color-mix(in srgb, #3b82f6 70%, white);
+}</code></pre>
+
+            <h3 id="funcoes-calc">calc()</h3>
+            <p>Permite cálculos dinâmicos misturando unidades diferentes:</p>
+            <pre><code>.container {
+    width: calc(100% - 2rem);
+    padding: calc(1rem + 2vh);
+    font-size: calc(1rem + 0.5vw);
+}</code></pre>
+
+            <h3 id="funcoes-clamp">clamp(), min(), max()</h3>
+            <p>Funções para valores fluidos e responsivos:</p>
+            <ul>
+                <li><code>clamp(min, preferido, max)</code> — limita um valor entre mínimo e máximo.</li>
+                <li><code>min(a, b)</code> — o menor valor.</li>
+                <li><code>max(a, b)</code> — o maior valor.</li>
+            </ul>
+            <p>Muito usado para tipografia fluida:</p>
+            <pre><code>.titulo {
+    font-size: clamp(1.5rem, 4vw, 3rem);
+}
+.container {
+    width: min(90%, 1200px);
+    padding: max(1rem, 2vw);
+}</code></pre>
+            <div class="calc-demo">
+                <p style="margin-bottom: 0.5rem; font-size: 0.9rem;">Texto com <code>font-size: clamp(1rem, 4vw, 2rem)</code> — redimensione a janela:</p>
+                <div class="fluid-text">Texto fluido com clamp</div>
+            </div>
+        </section>
+
+        <!-- 14 SELETORES AVANÇADOS -->
+        <section id="seletores-avancados" class="section">
+            <h2>Seletores avançados <span class="section-badge">14</span></h2>
+            <div class="toc">
+                <strong>Nesta seção</strong>
+                <ul>
+                    <li><a href="#seletores-atributo">Seletores de atributo</a></li>
+                    <li><a href="#seletores-combinadores">Combinadores</a></li>
+                    <li><a href="#seletores-is-where">:is() e :where()</a></li>
+                    <li><a href="#seletores-has">:has()</a></li>
+                </ul>
+            </div>
+
+            <h3 id="seletores-atributo">Seletores de atributo</h3>
+            <p>Selecionam elementos com base em atributos HTML:</p>
+            <pre><code>/* exatamente igual */
+input[type="text"] { border-color: #cbd5e1; }
+
+/* começa com */
+a[href^="https"] { color: #16a34a; }
+
+/* termina com */
+a[href$=".pdf"] { font-weight: bold; }
+
+/* contém */
+a[href*="github"] { text-decoration: underline; }</code></pre>
+
+            <h3 id="seletores-combinadores">Combinadores</h3>
+            <ul>
+                <li><code> </code> (espaço) — descendente: <code>.menu a</code></li>
+                <li><code>&gt;</code> — filho direto: <code>.menu &gt; a</code></li>
+                <li><code>+</code> — irmão adjacente: <code>h2 + p</code></li>
+                <li><code>~</code> — irmão geral: <code>h2 ~ p</code></li>
+            </ul>
+            <pre><code>/* parágrafo imediatamente após um h2 */
+h2 + p { margin-top: 0.5rem; }
+
+/* todos os parágrafos após um h2 */
+h2 ~ p { color: #475569; }</code></pre>
+
+            <h3 id="seletores-is-where">:is() e :where()</h3>
+            <p>Agrupam seletores e reduzem repetição. A diferença: <code>:where()</code> tem especificidade <strong>zero</strong>:</p>
+            <pre><code>/* antes */
+h1, h2, h3, h4 { line-height: 1.2; }
+
+/* com :is() */
+:is(h1, h2, h3, h4) { line-height: 1.2; }
+
+/* com :where() — especificidade zero, fácil de sobrescrever */
+:where(h1, h2, h3, h4) { line-height: 1.2; }</code></pre>
+
+            <h3 id="seletores-has">:has()</h3>
+            <p>Permite selecionar um elemento <strong>"pai"</strong> que contém um filho específico — algo que antes exigia JavaScript:</p>
+            <pre><code>/* card que TEM uma imagem dentro */
+.card:has(img) { padding-top: 0; }
+
+/* formulário que TEM um input inválido */
+form:has(input:invalid) { border-color: #dc2626; }
+
+/* artigo que TEM um h2 */
+article:has(h2) { margin-top: 2rem; }</code></pre>
+            <div class="note">💡 <code>:has()</code> é suportado em todos os navegadores modernos desde 2023 e é uma das maiores adições ao CSS.</div>
+        </section>
+
+        <!-- 15 FORMULÁRIOS -->
+        <section id="formularios" class="section">
+            <h2>Formulários <span class="section-badge">15</span></h2>
+            <div class="toc">
+                <strong>Nesta seção</strong>
+                <ul>
+                    <li><a href="#formularios-estilo">Estilizando inputs</a></li>
+                    <li><a href="#formularios-estado">Estados e validação</a></li>
+                    <li><a href="#formularios-demo">Demonstração</a></li>
+                </ul>
+            </div>
+
+            <h3 id="formularios-estilo">Estilizando inputs</h3>
+            <p>Inputs têm aparência nativa variável entre navegadores. Para um visual consistente, resete e estilize:</p>
+            <pre><code>input, select, textarea {
+    padding: 0.5rem 0.7rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font: inherit;          /* herda fonte do pai */
+    background: white;
+}
+
+/* checkbox e radio: cor de destaque */
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: #3b82f6;
+}
+
+/* remover aparência nativa (cuidado com acessibilidade) */
+select {
+    appearance: none;
+}</code></pre>
+
+            <h3 id="formularios-estado">Estados e validação</h3>
+            <p>Pseudo-classes de formulário permitem feedback visual sem JavaScript:</p>
+            <ul>
+                <li><code>:focus</code> — campo em foco</li>
+                <li><code>:valid</code> / <code>:invalid</code> — validação HTML5</li>
+                <li><code>:disabled</code> / <code>:enabled</code> — habilitado/desabilitado</li>
+                <li><code>:checked</code> — checkbox/radio marcado</li>
+                <li><code>:required</code> — campo obrigatório</li>
+                <li><code>:placeholder-shown</code> — placeholder visível (campo vazio)</li>
+            </ul>
+            <pre><code>input:focus {
+    outline: 2px solid #3b82f6;
+    border-color: transparent;
+}
+
+input:invalid:not(:placeholder-shown) {
+    border-color: #dc2626;
+}
+
+input:valid:not(:placeholder-shown) {
+    border-color: #16a34a;
+}</code></pre>
+
+            <h3 id="formularios-demo">Demonstração</h3>
+            <div class="form-demo">
+                <label>
+                    Nome
+                    <input type="text" placeholder="Digite seu nome">
+                </label>
+                <label>
+                    E-mail
+                    <input type="email" placeholder="voce@exemplo.com">
+                </label>
+                <label>
+                    Cidade
+                    <select>
+                        <option>São Paulo</option>
+                        <option>Rio de Janeiro</option>
+                        <option>Belo Horizonte</option>
+                    </select>
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" checked> Aceito os termos
+                </label>
+            </div>
+        </section>
+
+        <!-- 16 ACESSIBILIDADE -->
+        <section id="acessibilidade" class="section">
+            <h2>Acessibilidade (a11y) <span class="section-badge">16</span> <span class="badge essencial">essencial</span></h2>
+            <div class="toc">
+                <strong>Nesta seção</strong>
+                <ul>
+                    <li><a href="#a11y-contraste">Contraste e cores</a></li>
+                    <li><a href="#a11y-foco">Foco visível</a></li>
+                    <li><a href="#a11y-motion">Movimento reduzido</a></li>
+                    <li><a href="#a11y-tema">Tema claro/escuro automático</a></li>
+                </ul>
+            </div>
+
+            <h3 id="a11y-contraste">Contraste e cores</h3>
+            <p>Siga as diretrizes <strong>WCAG</strong> para contraste de texto: mínimo <strong>4.5:1</strong> para texto normal e <strong>3:1</strong> para texto grande. Nunca use cor como <em>único</em> meio de transmitir informação (adicione ícone, texto ou padrão).</p>
+
+            <h3 id="a11y-foco">Foco visível</h3>
+            <p>O indicador de foco é essencial para usuários de teclado. Prefira <code>:focus-visible</code> para mostrar o foco apenas em navegação por teclado, mantendo o visual limpo no mouse:</p>
+            <pre><code>button:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+}
+
+/* nunca remova o outline sem substituir! */
+/* ERRADO: button:focus { outline: none; } */</code></pre>
+
+            <h3 id="a11y-motion">Movimento reduzido</h3>
+            <p>Respeite usuários sensíveis a animação com <code>prefers-reduced-motion</code>:</p>
+            <pre><code>@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}</code></pre>
+
+            <h3 id="a11y-tema">Tema claro/escuro automático</h3>
+            <p>Respeite a preferência do sistema operacional com <code>prefers-color-scheme</code>:</p>
+            <pre><code>:root {
+    --bg: #ffffff;
+    --text: #0f172a;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0f172a;
+        --text: #f8fafc;
+    }
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}</code></pre>
+
+            <div class="a11y-demo">
+                <p style="margin-bottom: 0.6rem;">Botão com <code>:focus-visible</code> — use <kbd>Tab</kbd> para navegar até ele:</p>
+                <button>Foque com Tab</button>
+            </div>
+            <div class="note">💡 Para esconder visualmente mas manter acessível, use a técnica <em>visually hidden</em> — nunca <code>display: none</code>, que remove do leitor de tela.</div>
+        </section>
+
+        <!-- 17 CSS MODERNO -->
+        <section id="css-moderno" class="section">
+            <h2>CSS moderno <span class="section-badge">17</span> <span class="badge novo">novo</span></h2>
+            <div class="toc">
+                <strong>Nesta seção</strong>
+                <ul>
+                    <li><a href="#moderno-container">Container queries</a></li>
+                    <li><a href="#moderno-nesting">Nesting</a></li>
+                    <li><a href="#moderno-layer">@layer</a></li>
+                    <li><a href="#moderno-aspect">aspect-ratio</a></li>
+                </ul>
+            </div>
+
+            <h3 id="moderno-container">Container queries</h3>
+            <p>Responsividade baseada no tamanho do <strong>container</strong>, não da viewport. Permite componentes verdadeiramente reutilizáveis que se adaptam ao espaço disponível:</p>
+            <pre><code>.card-container {
+    container-type: inline-size;
+    container-name: card;
+}
+
+@container card (min-width: 400px) {
+    .card {
+        display: flex;
+        gap: 1rem;
+    }
+}
+
+@container card (max-width: 399px) {
+    .card {
+        display: block;
+    }
+}</code></pre>
+
+            <h3 id="moderno-nesting">Nesting (aninhamento nativo)</h3>
+            <p>CSS agora suporta aninhamento sem pré-processadores:</p>
+            <pre><code>.card {
+    padding: 1rem;
+    background: white;
+
+    & .titulo {
+        font-weight: bold;
+    }
+
+    &:hover {
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    @media (min-width: 768px) {
+        padding: 2rem;
+    }
+}</code></pre>
+
+            <h3 id="moderno-layer">@layer</h3>
+            <p>Camadas de cascata permitem controlar a ordem de prioridade entre grupos de estilos, resolvendo conflitos de forma explícita:</p>
+            <pre><code>@layer reset, base, components, utilities;
+
+@layer reset {
+    * { margin: 0; box-sizing: border-box; }
+}
+
+@layer base {
+    body { font-family: system-ui; }
+}
+
+@layer components {
+    .card { padding: 1rem; }
+}
+
+@layer utilities {
+    .text-center { text-align: center; }
+}</code></pre>
+            <div class="note">💡 A ordem das camadas define a prioridade: a última camada declarada vence em caso de empate, <em>independentemente da especificidade</em>.</div>
+
+            <h3 id="moderno-aspect">aspect-ratio</h3>
+            <p>Mantém a proporção de um elemento sem cálculos com padding hack:</p>
+            <pre><code>.video {
+    aspect-ratio: 16 / 9;
+    width: 100%;
+}
+
+.avatar {
+    aspect-ratio: 1;
+    border-radius: 50%;
+}</code></pre>
+
+            <div class="modern-demo">
+                <div class="aspect-box">aspect-ratio: 16 / 9</div>
+                <div class="layer-demo">Este bloco demonstra o conceito visual; <code>@layer</code> e <code>@container</code> são recursos de código.</div>
+            </div>
+        </section>
+
+        <!-- 18 IMAGENS E MÍDIA -->
+        <section id="imagens-midia" class="section">
+            <h2>Imagens & mídia <span class="section-badge">18</span></h2>
+            <div class="toc">
+                <strong>Nesta seção</strong>
+                <ul>
+                    <li><a href="#midia-object">object-fit e object-position</a></li>
+                    <li><a href="#midia-background">Background em imagens</a></li>
+                    <li><a href="#midia-responsivas">Imagens responsivas</a></li>
+                </ul>
+            </div>
+
+            <h3 id="midia-object">object-fit e object-position</h3>
+            <p>Controlam como uma imagem (ou vídeo) preenche sua caixa:</p>
+            <ul>
+                <li><code>object-fit: cover</code> — preenche cortando o excesso</li>
+                <li><code>object-fit: contain</code> — mostra inteira, com espaço vazio</li>
+                <li><code>object-fit: fill</code> — estica (padrão, distorce)</li>
+                <li><code>object-fit: none</code> — tamanho original</li>
+                <li><code>object-fit: scale-down</code> — o menor entre <code>none</code> e <code>contain</code></li>
+            </ul>
+            <pre><code>img.avatar {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 50%;
+}</code></pre>
+
+            <h3 id="midia-background">Background em imagens</h3>
+            <pre><code>.hero {
+    background-image: url('hero.jpg');
+    background-size: cover;        /* cover | contain | 100% 100% */
+    background-position: center;   /* center | top | 50% 50% */
+    background-repeat: no-repeat;
+    background-attachment: fixed;  /* parallax simples */
+    background-blend-mode: overlay; /* mistura com cor de fundo */
+}</code></pre>
+
+            <h3 id="midia-responsivas">Imagens responsivas</h3>
+            <p>No HTML, use <code>srcset</code> e <code>&lt;picture&gt;</code> para servir imagens adequadas a cada tela:</p>
+            <pre><code>&lt;img
+    src="foto-800.jpg"
+    srcset="foto-400.jpg 400w, foto-800.jpg 800w, foto-1600.jpg 1600w"
+    sizes="(max-width: 600px) 100vw, 50vw"
+    alt="Descrição"&gt;</code></pre>
+
+            <div class="img-demo">
+                <div class="img-box cover">cover</div>
+                <div class="img-box contain">contain</div>
+            </div>
+        </section>
+
+        <!-- 19 RESET VS NORMALIZE -->
+        <section id="reset-normalize" class="section">
+            <h2>Reset vs. Normalize <span class="section-badge">19</span></h2>
+            <div class="toc">
+                <strong>Nesta seção</strong>
+                <ul>
+                    <li><a href="#reset-diferenca">Diferença</a></li>
+                    <li><a href="#reset-moderno">Modern CSS reset</a></li>
+                </ul>
+            </div>
+
+            <h3 id="reset-diferenca">Diferença</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr><th>Abordagem</th><th>O que faz</th><th>Quando usar</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Reset</strong></td><td>Remove <em>todos</em> os estilos padrão (margin, padding, listas, etc.)</td><td>Controle total do zero</td></tr>
+                        <tr><td><strong>Normalize</strong></td><td>Mantém padrões úteis e corrige inconsistências entre navegadores</td><td>Base consistente sem perder semântica</td></tr>
+                        <tr><td><strong>Modern reset</strong></td><td>Combina o melhor: box-sizing, margin zero, mídia responsiva e acessibilidade</td><td>Recomendado para projetos modernos</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 id="reset-moderno">Modern CSS reset (recomendado)</h3>
+            <p>Um reset enxuto e moderno que cobre o essencial:</p>
+            <pre><code>/* 1. box-sizing previsível */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* 2. remover margens padrão */
+* {
+    margin: 0;
+}
+
+/* 3. mídia responsiva por padrão */
+img, picture, video, canvas, svg {
+    display: block;
+    max-width: 100%;
+}
+
+/* 4. herdar fontes em formulários */
+input, button, textarea, select {
+    font: inherit;
+}
+
+/* 5. quebra de texto mais equilibrada */
+p, h1, h2, h3, h4, h5, h6 {
+    overflow-wrap: break-word;
+}
+
+/* 6. altura de linha consistente */
+body {
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* 7. remover animações para quem prefere movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}</code></pre>
+            <div class="reset-demo">
+                Este bloco de demonstração usa o reset moderno: <code>box-sizing: border-box</code> em tudo, margens zeradas e mídia responsiva por padrão.
+            </div>
+        </section>
+
+        <!-- 20 PERFORMANCE -->
+        <section id="performance" class="section">
+            <h2>Performance & otimização <span class="section-badge">20</span></h2>
+            <div class="toc">
+                <strong>Nesta seção</strong>
+                <ul>
+                    <li><a href="#performance-reflow">Reflow e repaint</a></li>
+                    <li><a href="#performance-propriedades">Propriedades performáticas</a></li>
+                    <li><a href="#performance-critico">CSS crítico</a></li>
+                    <li><a href="#performance-willchange">will-change e content-visibility</a></li>
+                </ul>
+            </div>
+
+            <h3 id="performance-reflow">Reflow e repaint</h3>
+            <p>Mudanças em certas propriedades forçam o navegador a recalcular o layout (<strong>reflow</strong>) ou redesenhar pixels (<strong>repaint</strong>). Isso pode causar jank (travamentos) em animações.</p>
+            <ul>
+                <li><strong>Causam reflow:</strong> <code>width</code>, <code>height</code>, <code>margin</code>, <code>padding</code>, <code>top</code>, <code>left</code>, <code>font-size</code></li>
+                <li><strong>Apenas repaint:</strong> <code>color</code>, <code>background-color</code>, <code>box-shadow</code></li>
+                <li><strong>Baratas (compostas na GPU):</strong> <code>transform</code>, <code>opacity</code></li>
+            </ul>
+            <pre><code>/* PREFIRA animar transform e opacity */
+.botao {
+    transition: transform 0.2s, opacity 0.2s;
+}
+.botao:hover {
+    transform: translateY(-2px);  /* performático */
+    opacity: 0.9;
+}
+
+/* EVITE animar width/height/top/left */
+/* .botao:hover { width: 120%; }  -- causa reflow */</code></pre>
+
+            <h3 id="performance-propriedades">Propriedades performáticas</h3>
+            <p>Para animações suaves, use propriedades que rodam na GPU:</p>
+            <ul>
+                <li><code>transform</code> (translate, scale, rotate)</li>
+                <li><code>opacity</code></li>
+                <li><code>filter</code></li>
+            </ul>
+
+            <h3 id="performance-critico">CSS crítico</h3>
+            <p>Carregue o CSS essencial da primeira dobra <strong>inline</strong> no HTML e o restante de forma assíncrona. Isso melhora métricas como FCP (First Contentful Paint) e LCP (Largest Contentful Paint).</p>
+            <pre><code>&lt;!-- CSS crítico inline --&gt;
+&lt;style&gt;
+    .hero { background: #3b82f6; color: white; }
+&lt;/style&gt;
+
+&lt;!-- restante carregado depois --&gt;
+&lt;link rel="preload" href="styles.css" as="style"
+      onload="this.onload=null;this.rel='stylesheet'"&gt;</code></pre>
+
+            <h3 id="performance-willchange">will-change e content-visibility</h3>
+            <ul>
+                <li><code>will-change</code> avisa o navegador sobre futuras mudanças (use com moderação — pode consumir memória).</li>
+                <li><code>content-visibility: auto</code> pula a renderização de conteúdo fora da tela, melhorando performance de páginas longas.</li>
+            </ul>
+            <pre><code>.elemento-animado {
+    will-change: transform; /* use apenas em elementos que realmente animam */
+}
+
+.secao-abaixo {
+    content-visibility: auto;
+    contain-intrinsic-size: 0 500px; /* tamanho estimado */
+}</code></pre>
+
+            <div class="perf-demo">
+                <p style="margin-bottom: 0.6rem; font-size: 0.9rem;">Hover na caixa abaixo — ela usa <code>transform</code> e <code>opacity</code> (performático):</p>
+                <div class="perf-box"></div>
+            </div>
+        </section>
+
+        <!-- 21 FERRAMENTAS E WORKFLOW -->
+        <section id="ferramentas" class="section">
+            <h2>Ferramentas & workflow <span class="section-badge">21</span></h2>
+            <div class="toc">
+                <strong>Nesta seção</strong>
+                <ul>
+                    <li><a href="#ferramentas-preprocessadores">Pré-processadores (Sass)</a></li>
+                    <li><a href="#ferramentas-postcss">PostCSS</a></li>
+                    <li><a href="#ferramentas-tailwind">Tailwind CSS</a></li>
+                    <li><a href="#ferramentas-qualidade">Linters e DevTools</a></li>
+                </ul>
+            </div>
+
+            <h3 id="ferramentas-preprocessadores">Pré-processadores: Sass/SCSS</h3>
+            <p>Adicionam variáveis, mixins, funções e aninhamento <em>antes</em> da compilação para CSS. Ainda muito usados em projetos legados e grandes:</p>
+            <pre><code>// SCSS
+$cor-primaria: #3b82f6;
+
+@mixin botao($cor) {
+    background: $cor;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    &:hover { background: darken($cor, 10%); }
+}
+
+.botao-primario {
+    @include botao($cor-primaria);
+}</code></pre>
+            <div class="note">💡 CSS moderno já tem variáveis nativas, nesting e funções como <code>color-mix()</code>, reduzindo a necessidade de Sass. Ainda assim, mixins e organização em partials continuam úteis.</div>
+
+            <h3 id="ferramentas-postcss">PostCSS</h3>
+            <p>Ferramenta que transforma CSS com plugins. Os mais comuns:</p>
+            <ul>
+                <li><strong>Autoprefixer</strong> — adiciona prefixos automaticamente</li>
+                <li><strong>cssnano</strong> — minifica</li>
+                <li><strong>postcss-preset-env</strong> — permite usar CSS moderno com fallbacks</li>
+                <li><strong>Stylelint</strong> — lint (via plugin)</li>
+            </ul>
+
+            <h3 id="ferramentas-tailwind">Tailwind CSS</h3>
+            <p>Framework <em>utility-first</em>: em vez de classes semânticas, você combina classes utilitárias diretamente no HTML. Contraponto ao Bootstrap:</p>
+            <pre><code>&lt;button class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded"&gt;
+    Clique
+&lt;/button&gt;</code></pre>
+            <ul>
+                <li><strong>Vantagens:</strong> rápido, sem CSS morto, consistência via configuração</li>
+                <li><strong>Desvantagens:</strong> HTML verboso, curva de aprendizado, menos semântico</li>
+            </ul>
+
+            <h3 id="ferramentas-qualidade">Linters e DevTools</h3>
+            <ul>
+                <li><strong>Stylelint</strong> — detecta erros e padrões no CSS</li>
+                <li><strong>Prettier</strong> — formatação automática</li>
+                <li><strong>DevTools do navegador</strong> — inspecione, edite ao vivo e depure estilos (F12)</li>
+                <li><strong>Lighthouse</strong> — audita performance, acessibilidade e boas práticas</li>
+            </ul>
+            <pre><code>/* .stylelintrc.json */
+{
+    "extends": "stylelint-config-standard",
+    "rules": {
+        "color-no-invalid-hex": true,
+        "declaration-block-no-duplicate-properties": true
+    }
+}</code></pre>
+        </section>
+
+        <!-- 22 BOAS PRÁTICAS -->
+        <section id="boas-praticas" class="section">
+            <h2>Boas práticas e convenções <span class="section-badge">22</span></h2>
+            <div class="toc">
+                <strong>Nesta seção</strong>
+                <ul>
+                    <li><a href="#boas-nomenclatura">Nomenclatura</a></li>
+                    <li><a href="#boas-organizacao">Organização</a></li>
+                    <li><a href="#boas-performance">Performance</a></li>
+                </ul>
+            </div>
+            <div class="best-practice-list" id="boas-nomenclatura">
+                <p><strong>✔ Nomenclatura consistente:</strong> use kebab-case para classes (<code>.meu-componente</code>), evite IDs para estilo. BEM ajuda em projetos grandes.</p>
+            </div>
+            <div class="best-practice-list" id="boas-organizacao">
+                <p><strong>✔ Organização:</strong> agrupe estilos por componente ou seção, use comentários para separar blocos. Prefira arquivos modulares e adote uma metodologia (BEM, SMACSS, OOCSS).</p>
+            </div>
+            <div class="best-practice-list" id="boas-performance">
+                <p><strong>✔ Performance:</strong> evite seletores complexos, minimize <code>!important</code> e prefira <code>transform</code>/<code>opacity</code> em animações.</p>
+            </div>
+            <pre><code>/* Exemplo de organização */
+/* ===== HEADER ===== */
+.header { ... }
+/* ===== BUTTONS ===== */
+.btn { ... }
+.btn--primary { ... }</code></pre>
+        </section>
+
+        <!-- 23 BOOTSTRAP -->
+        <section id="bootstrap" class="section">
+            <h2>Framework em CSS: Bootstrap <span class="section-badge">23</span></h2>
+            <div class="toc">
+                <strong>Nesta seção</strong>
+                <ul>
+                    <li><a href="#bootstrap-o-que">O que é</a></li>
+                    <li><a href="#bootstrap-grid">Sistema de grid</a></li>
+                    <li><a href="#bootstrap-componentes">Componentes</a></li>
+                    <li><a href="#bootstrap-exemplo">Exemplo de grid</a></li>
+                </ul>
+            </div>
+            <p id="bootstrap-o-que"><strong>Bootstrap</strong> é um framework front-end popular que oferece componentes e grid responsivo. Acelera o desenvolvimento com classes prontas.</p>
+            <p id="bootstrap-grid">O grid usa 12 colunas, com classes <code>container</code>, <code>row</code> e <code>col</code>. Exemplo simulado:</p>
+            <div class="bootstrap-example" id="bootstrap-exemplo">
+                <div class="row">
+                    <div class="col"><div>col</div></div>
+                    <div class="col"><div>col</div></div>
+                    <div class="col"><div>col</div></div>
+                </div>
+                <div class="row" style="margin-top: 0.5rem;">
+                    <div class="col" style="flex: 2;"><div>col-8 (2/3)</div></div>
+                    <div class="col"><div>col-4 (1/3)</div></div>
+                </div>
+            </div>
+            <p id="bootstrap-componentes">Além do grid, fornece botões, cards, navbar, modais, alerts e formulários estilizados. Inclua CSS e JS via CDN:</p>
+            <pre><code>&lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+
+&lt;div class="container"&gt;
+  &lt;div class="row"&gt;
+    &lt;div class="col"&gt;Coluna 1&lt;/div&gt;
+    &lt;div class="col"&gt;Coluna 2&lt;/div&gt;
+    &lt;div class="col"&gt;Coluna 3&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            <div class="note">💡 Bootstrap é ótimo para prototipagem rápida, mas cuidado com o peso extra e a padronização visual. Customize as variáveis do framework e avalie se é realmente necessário.</div>
+        </section>
+
+        <!-- RODAPÉ -->
+        <footer class="footer">
+            <p>Documentação CSS completa — criada com HTML e CSS puros. Navegue pelas seções na barra lateral.</p>
+            <p style="margin-top: 0.5rem;">&copy; 2025 · Guia completo de estilos</p>
+        </footer>
+    </main>
+
+    <!-- Nenhum JavaScript, apenas HTML e CSS -->
+</body>
+</html>
